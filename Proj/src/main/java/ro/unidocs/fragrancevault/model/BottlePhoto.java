@@ -1,6 +1,7 @@
 package ro.unidocs.fragrancevault.model;
 
 import jakarta.persistence.Entity;
+import ro.unidocs.fragrancevault.visitor.VaultVisitor;
 
 @Entity
 public class BottlePhoto extends VaultElement {
@@ -29,5 +30,10 @@ public class BottlePhoto extends VaultElement {
 
     public void setCaption(String caption) {
         this.caption = caption;
+    }
+
+    @Override
+    public void accept(VaultVisitor visitor) {
+        visitor.visit(this);
     }
 }

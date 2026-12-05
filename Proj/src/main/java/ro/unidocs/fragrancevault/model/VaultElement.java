@@ -2,6 +2,7 @@ package ro.unidocs.fragrancevault.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import ro.unidocs.fragrancevault.visitor.VaultVisitor;
 
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
@@ -45,4 +46,6 @@ public abstract class VaultElement {
     public VaultElement get(int index) {
         throw new UnsupportedOperationException("Cannot get child from a leaf element.");
     }
+
+    public abstract void accept(VaultVisitor visitor);
 }
