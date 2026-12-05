@@ -3,6 +3,4 @@
 *.iml
 out/
 splab/target/
-skills/
-.agents/
-.gemini/
+Proj/target/

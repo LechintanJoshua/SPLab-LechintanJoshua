@@ -1,0 +1,36 @@
+Fragrance Wardrobe & Layering Vault
+
+Descriere proiect:
+Aplicatia este un planner pentru organizarea unei colectii personale de parfumuri
+si a combinatiilor de layering pe sezoane si ocazii. Datele sunt organizate
+sub forma unei structuri arborescente pe mai multe niveluri, pornind de la o
+colectie principala pana la detalii individuale.
+
+Structura arborescenta:
+Collection -> Season / Occasion -> Layering Combo -> [Olfactory Note, Bottle Photo, Sprays count, Bottle Value ($)]
+
+Functionalitati principale:
+1. <add>:
+   Crearea unei colectii noi, adaugarea de grupuri (sezoane, ocazii, combinatii
+   de layering) in orice nod compozit si adaugarea elementelor frunza
+   (note olfactive, poze cu sticlele, numar de pulverizari, pretul sticlei).
+2. <view>:
+   Afisarea intregului arbore al colectiei sau a unui sub-arbore (un anumit
+   sezon sau combo), pastrand ierarhia si indentarea pe niveluri.
+3. <summary>:
+   Calcularea statisticilor pentru intreaga colectie sau pentru o selectie:
+   valoarea totala ($) a parfumurilor, numarul total de pulverizari si
+   numarul de note/poze/sticle din ramura respectiva.
+
+Design patterns folosite:
+- Composite: pentru reprezentarea uniforma a nodurilor de grupare (VaultGroup)
+  si a elementelor frunza (OlfactoryNote, BottlePhoto, SpraySpec, BottleValue).
+- Visitor: pentru operatiile de afisare (<view>) si agregare de statistici
+  (<summary>) peste structura arborescenta, fara a incarca clasele de model.
+- Simple Factory: pentru instantierea elementelor frunza pe baza tipului
+  primit din API la operatia de adaugare.
+
+Tehnologii:
+- Backend: Java 21, Spring Boot (REST API), Spring Data JPA
+- Baza de date: H2 (embedded, salvata local)
+- Frontend: HTML + CSS + JavaScript (fetch API)
