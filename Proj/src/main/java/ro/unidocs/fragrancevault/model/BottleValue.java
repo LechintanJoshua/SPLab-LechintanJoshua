@@ -1,6 +1,7 @@
 package ro.unidocs.fragrancevault.model;
 
 import jakarta.persistence.Entity;
+import ro.unidocs.fragrancevault.visitor.VaultVisitor;
 
 @Entity
 public class BottleValue extends VaultElement {
@@ -29,5 +30,10 @@ public class BottleValue extends VaultElement {
 
     public void setAmount(double amount) {
         this.amount = amount;
+    }
+
+    @Override
+    public void accept(VaultVisitor visitor) {
+        visitor.visit(this);
     }
 }

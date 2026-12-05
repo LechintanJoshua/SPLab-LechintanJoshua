@@ -1,6 +1,7 @@
 package ro.unidocs.fragrancevault.model;
 
 import jakarta.persistence.Entity;
+import ro.unidocs.fragrancevault.visitor.VaultVisitor;
 
 @Entity
 public class SpraySpec extends VaultElement {
@@ -29,5 +30,10 @@ public class SpraySpec extends VaultElement {
 
     public void setSprays(int sprays) {
         this.sprays = sprays;
+    }
+
+    @Override
+    public void accept(VaultVisitor visitor) {
+        visitor.visit(this);
     }
 }

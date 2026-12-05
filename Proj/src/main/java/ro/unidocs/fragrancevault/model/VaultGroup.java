@@ -1,6 +1,8 @@
 package ro.unidocs.fragrancevault.model;
 
 import jakarta.persistence.*;
+import ro.unidocs.fragrancevault.visitor.VaultVisitor;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -72,5 +74,13 @@ public class VaultGroup extends VaultElement {
             throw new IllegalArgumentException("Index out of bounds.");
         }
         return this.children.get(index);
+    }
+
+    @Override
+    public void accept(VaultVisitor visitor) {
+        visitor.visit(this);
+        for (VaultElement child : this.children) {
+            child.accept(visitor);
+        }
     }
 }

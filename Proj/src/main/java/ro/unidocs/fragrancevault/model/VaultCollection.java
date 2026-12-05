@@ -2,6 +2,8 @@ package ro.unidocs.fragrancevault.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import ro.unidocs.fragrancevault.visitor.VaultVisitor;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,5 +69,12 @@ public class VaultCollection {
 
     public void remove(VaultElement element) {
         this.children.remove(element);
+    }
+
+    public void accept(VaultVisitor visitor) {
+        visitor.visit(this);
+        for (VaultElement child : this.children) {
+            child.accept(visitor);
+        }
     }
 }
