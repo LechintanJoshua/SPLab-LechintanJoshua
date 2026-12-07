@@ -46,8 +46,9 @@ public class VaultService {
         VaultCollection col = findCollectionOrThrow(collectionId);
         VaultGroup group = buildGroup(req);
         col.add(group);
-        this.collectionRepository.saveAndFlush(col);
-        return toGroupDto(group);
+        col = this.collectionRepository.saveAndFlush(col);
+        VaultElement saved = col.getChildren().get(col.getChildren().size() - 1);
+        return toGroupDto((VaultGroup) saved);
     }
 
     @Transactional
@@ -55,8 +56,9 @@ public class VaultService {
         VaultGroup parent = findGroupOrThrow(parentId);
         VaultGroup child = buildGroup(req);
         parent.add(child);
-        this.groupRepository.saveAndFlush(parent);
-        return toGroupDto(child);
+        parent = this.groupRepository.saveAndFlush(parent);
+        VaultElement saved = parent.getChildren().get(parent.getChildren().size() - 1);
+        return toGroupDto((VaultGroup) saved);
     }
 
     @Transactional
@@ -65,9 +67,10 @@ public class VaultService {
         VaultElement leaf = ElementFactory.createLeaf(
                 req.getType(), req.getLabel(), req.getValue(), req.getSprays(), req.getAmount());
         group.add(leaf);
-        this.groupRepository.saveAndFlush(group);
+        group = this.groupRepository.saveAndFlush(group);
+        VaultElement saved = group.getChildren().get(group.getChildren().size() - 1);
         TreeViewVisitor visitor = new TreeViewVisitor();
-        leaf.accept(visitor);
+        saved.accept(visitor);
         return visitor.getRoot();
     }
 

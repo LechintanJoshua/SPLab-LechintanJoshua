@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fragrance Wardrobe &amp; Layering Vault</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Fragrance Wardrobe &amp; Layering Vault</h1>
+      <p class="subtitle">Composite Tree &middot; Visitor Summary &middot; REST API</p>
+    </div>
+    <div class="toolbar">
+      <label for="collectionSelect" class="sr-only">Collection</label>
+      <select id="collectionSelect"></select>
+      <button id="refreshBtn" type="button" class="btn-secondary">Refresh</button>
+      <button id="deleteCollectionBtn" type="button" class="btn-danger">Delete Collection</button>
+    </div>
+  </header>
+
+  <div id="statusMsg" class="status hidden"></div>
+
+  <main class="layout">
+    <section class="panel tree-panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="viewTitle">Tree View</h2>
+          <p id="collectionDesc" class="muted"></p>
+        </div>
+        <button id="resetScopeBtn" type="button" class="btn-secondary hidden">Full Collection</button>
+      </div>
+      <div id="treeContainer" class="tree-root"></div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Summary</h2>
+          <span id="summaryScope" class="badge badge-gold">-</span>
+        </div>
+        <div class="summary-grid">
+          <div class="stat"><span class="stat-label">Total Value</span><strong id="sumValue" class="accent-gold">$0.00</strong></div>
+          <div class="stat"><span class="stat-label">Total Sprays</span><strong id="sumSprays" class="accent-teal">0</strong></div>
+          <div class="stat"><span class="stat-label">Groups</span><strong id="sumGroups">0</strong></div>
+          <div class="stat"><span class="stat-label">Bottles</span><strong id="sumBottles">0</strong></div>
+          <div class="stat"><span class="stat-label">Spray Specs</span><strong id="sumSpraySpecs">0</strong></div>
+          <div class="stat"><span class="stat-label">Notes / Photos</span><strong id="sumNotesPhotos">0 / 0</strong></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Add to Vault</h2>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="addElementForm">+ Leaf</button>
+            <button type="button" class="tab-btn" data-tab="addGroupForm">+ Group</button>
+            <button type="button" class="tab-btn" data-tab="addCollectionForm">+ Collection</button>
+          </div>
+        </div>
+
+        <form id="addElementForm" class="form-block">
+          <label>Target Group
+            <select id="elemGroupSelect" required></select>
+          </label>
+          <label>Element Type
+            <select id="elemType">
+              <option value="SPRAYS">Spray Spec</option>
+              <option value="VALUE">Bottle Value</option>
+              <option value="NOTE">Olfactory Note</option>
+              <option value="PHOTO">Bottle Photo</option>
+            </select>
+          </label>
+          <label id="elemLabelWrap">Fragrance / Caption
+            <input id="elemLabel" type="text" placeholder="e.g. Xerjoff Naxos">
+          </label>
+          <label id="photoPresetWrap" class="hidden">Bottle Icon Preset
+            <select id="photoPreset">
+              <option value="/images/bottle-citrus.svg">Citrus / Tea (Teal)</option>
+              <option value="/images/bottle-amber.svg">Amber / Honey (Gold)</option>
+              <option value="/images/bottle-dark.svg">Dark / Coffee (Bronze)</option>
+              <option value="">Custom URL</option>
+            </select>
+          </label>
+          <label id="elemValueWrap" class="hidden">Note Text / Image URL
+            <input id="elemValue" type="text" placeholder="Top, heart &amp; base notes...">
+          </label>
+          <label id="elemSpraysWrap">Sprays
+            <input id="elemSprays" type="number" min="0" value="2">
+          </label>
+          <label id="elemAmountWrap" class="hidden">Bottle Value ($)
+            <input id="elemAmount" type="number" min="0" step="0.01" placeholder="180.00">
+          </label>
+          <button type="submit" class="btn-primary">Add Element</button>
+        </form>
+
+        <form id="addGroupForm" class="form-block hidden">
+          <label>Parent Target
+            <select id="groupParentSelect"></select>
+          </label>
+          <label>Group Name
+            <input id="groupName" type="text" required placeholder="e.g. Date Night: Vanilla &amp; Tobacco">
+          </label>
+          <label>Group Type
+            <select id="groupType">
+              <option value="COMBO">COMBO</option>
+              <option value="SEASON">SEASON</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-primary">Add Group</button>
+        </form>
+
+        <form id="addCollectionForm" class="form-block hidden">
+          <label>Collection Name
+            <input id="colName" type="text" required placeholder="e.g. Travel Decants">
+          </label>
+          <label>Description
+            <input id="colDesc" type="text" placeholder="Compact 10ml atomizer kit">
+          </label>
+          <button type="submit" class="btn-primary">Create Collection</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
