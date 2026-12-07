@@ -31,7 +31,7 @@
         </div>
         <button id="resetScopeBtn" type="button" class="btn-secondary hidden">Full Collection</button>
       </div>
-      <div id="treeContainer" class="tree-list"></div>
+      <div id="treeContainer" class="tree-root"></div>
     </section>
 
     <aside class="sidebar">
@@ -51,10 +51,16 @@
       </section>
 
       <section class="panel">
-        <h2>Add Node (&lt;add&gt;)</h2>
+        <div class="panel-head">
+          <h2>Add to Vault</h2>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="addElementForm">+ Leaf</button>
+            <button type="button" class="tab-btn" data-tab="addGroupForm">+ Group</button>
+            <button type="button" class="tab-btn" data-tab="addCollectionForm">+ Collection</button>
+          </div>
+        </div>
 
         <form id="addElementForm" class="form-block">
-          <h3>Add Leaf Element</h3>
           <label>Target Group
             <select id="elemGroupSelect" required></select>
           </label>
@@ -69,7 +75,7 @@
           <label id="elemLabelWrap">Fragrance / Caption
             <input id="elemLabel" type="text" placeholder="e.g. Xerjoff Naxos">
           </label>
-          <label id="photoPresetWrap" class="hidden">Local SVG Preset
+          <label id="photoPresetWrap" class="hidden">Bottle Icon Preset
             <select id="photoPreset">
               <option value="/images/bottle-citrus.svg">Citrus / Tea (Teal)</option>
               <option value="/images/bottle-amber.svg">Amber / Honey (Gold)</option>
@@ -78,7 +84,7 @@
             </select>
           </label>
           <label id="elemValueWrap" class="hidden">Note Text / Image URL
-            <input id="elemValue" type="text" placeholder="Notes or /images/bottle-amber.svg">
+            <input id="elemValue" type="text" placeholder="Top, heart &amp; base notes...">
           </label>
           <label id="elemSpraysWrap">Sprays
             <input id="elemSprays" type="number" min="0" value="2">
@@ -89,8 +95,7 @@
           <button type="submit" class="btn-primary">Add Element</button>
         </form>
 
-        <form id="addGroupForm" class="form-block">
-          <h3>Add Season / Combo Group</h3>
+        <form id="addGroupForm" class="form-block hidden">
           <label>Parent Target
             <select id="groupParentSelect"></select>
           </label>
@@ -103,18 +108,17 @@
               <option value="SEASON">SEASON</option>
             </select>
           </label>
-          <button type="submit" class="btn-secondary">Add Group</button>
+          <button type="submit" class="btn-primary">Add Group</button>
         </form>
 
-        <form id="addCollectionForm" class="form-block">
-          <h3>New Collection</h3>
-          <label>Name
+        <form id="addCollectionForm" class="form-block hidden">
+          <label>Collection Name
             <input id="colName" type="text" required placeholder="e.g. Travel Decants">
           </label>
           <label>Description
             <input id="colDesc" type="text" placeholder="Compact 10ml atomizer kit">
           </label>
-          <button type="submit" class="btn-secondary">Create Collection</button>
+          <button type="submit" class="btn-primary">Create Collection</button>
         </form>
       </section>
     </aside>
